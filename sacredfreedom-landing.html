@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supernatural Emotional Freedom — Wellness Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --lavender: #E2E1FC;
+      --mauve:    #DBBEFF;
+      --floral:   #CB94E7;
+      --deep:     #7a5eaf;
+      --deeper:   #4e3a75;
+      --deepest:  #2e1f50;
+      --gold:     #c9a96e;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--lavender);
+      color: var(--deepest);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+
+    .bg-orbs {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: 0.42;
+    }
+    .orb-1 {
+      width: 620px; height: 620px; background: var(--mauve);
+      top: -200px; right: -140px;
+      animation: drift1 14s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 520px; height: 520px; background: var(--floral);
+      bottom: -80px; left: -140px;
+      animation: drift2 18s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 360px; height: 360px; background: var(--lavender);
+      top: 42%; left: 48%; transform: translateX(-50%);
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 {
+      to { transform: translate(40px, 28px) scale(1.07); }
+    }
+    @keyframes drift2 {
+      to { transform: translate(-28px, -38px) scale(1.06); }
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      backdrop-filter: blur(20px);
+      background: rgba(226,225,252,0.55);
+      border-bottom: 1px solid rgba(203,148,231,0.18);
+      opacity: 0; animation: fadeUp 0.7s ease 0s forwards;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 600;
+      letter-spacing: 0.04em; color: var(--deeper);
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--floral); font-style: italic; }
+
+    .nav-cta {
+      background: var(--deepest); color: var(--lavender);
+      border: none; padding: 11px 26px; border-radius: 999px;
+      font-family: 'Jost', sans-serif; font-size: 13px;
+      font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--deeper); transform: scale(1.03); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 130px 40px 90px; text-align: center;
+    }
+
+    .halo {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -54%);
+      width: 600px; height: 600px; border-radius: 50%;
+      border: 1.5px solid rgba(203,148,231,0.3);
+      pointer-events: none;
+      animation: haloBreath 6s ease-in-out infinite alternate;
+    }
+    .halo::before {
+      content: ''; position: absolute; inset: 30px;
+      border-radius: 50%; border: 1px solid rgba(219,190,255,0.22);
+    }
+    .halo::after {
+      content: ''; position: absolute; inset: 62px;
+      border-radius: 50%; border: 1px solid rgba(226,225,252,0.18);
+    }
+    @keyframes haloBreath {
+      to { transform: translate(-50%, -54%) scale(1.07); opacity: 0.85; }
+    }
+
+    .gold-line {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .gold-bar {
+      width: 46px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .gold-bar.r { background: linear-gradient(90deg, var(--gold), transparent); }
+    .gold-text {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .countdown-wrap {
+      margin-bottom: 30px;
+      opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards;
+      width: 100%;
+      display: flex; justify-content: center;
+    }
+    .countdown-badge {
+      display: inline-flex; align-items: center; gap: 20px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(203,148,231,0.35);
+      border-radius: 14px; padding: 16px 36px;
+      backdrop-filter: blur(12px);
+      max-width: 100%;
+    }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; font-weight: 300;
+      color: var(--deepest); line-height: 1;
+      min-width: 56px; text-align: center;
+    }
+    .cd-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--deep);
+    }
+    .cd-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px; font-weight: 300;
+      color: var(--floral); line-height: 1;
+      margin-bottom: 14px; opacity: 0.6;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(46px, 7vw, 90px);
+      color: var(--deepest); line-height: 1.05;
+      letter-spacing: -0.015em; max-width: 880px;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 1s ease 0.5s forwards;
+    }
+    h1 em { color: var(--floral); font-style: italic; }
+
+    .subheadline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.8vw, 29px);
+      font-weight: 400; font-style: italic;
+      color: var(--deeper); max-width: 660px;
+      line-height: 1.55; margin-bottom: 8px;
+      opacity: 0; animation: fadeUp 0.9s ease 0.7s forwards;
+    }
+
+    .psalm-ref {
+      display: inline-block; font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 48px;
+      opacity: 0; animation: fadeUp 0.9s ease 0.85s forwards;
+    }
+
+    .cta-group {
+      display: flex; align-items: center; gap: 14px;
+      opacity: 0; animation: fadeUp 0.9s ease 1s forwards;
+      flex-wrap: wrap; justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--deepest); color: var(--lavender);
+      border: none; padding: 16px 40px; border-radius: 999px;
+      font-family: 'Jost', sans-serif; font-size: 14px;
+      font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { transform: scale(1.04); background: var(--deeper); }
+
+    .btn-secondary {
+      display: flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--deeper);
+      border: 1.5px solid rgba(203,148,231,0.5);
+      padding: 15px 32px; border-radius: 999px;
+      font-family: 'Jost', sans-serif; font-size: 14px;
+      font-weight: 400; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--floral);
+      background: rgba(203,148,231,0.08);
+      transform: scale(1.03);
+    }
+    .play-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--mauve);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .play-dot::after {
+      content: ''; width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid var(--deepest);
+      margin-left: 2px;
+    }
+
+    /* ---------- FEATURES ---------- */
+    .features {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(203,148,231,0.22);
+      border-top: 1px solid rgba(203,148,231,0.22);
+      border-bottom: 1px solid rgba(203,148,231,0.22);
+    }
+    .feat-item {
+      background: rgba(255,255,255,0.48);
+      backdrop-filter: blur(12px);
+      padding: 44px 46px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: background 0.25s;
+    }
+    .feat-item:hover { background: rgba(255,255,255,0.68); }
+    .feat-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--mauve); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--deepest);
+    }
+    .feat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      color: var(--deepest); margin-bottom: 7px;
+    }
+    .feat-desc {
+      font-size: 14px; font-weight: 300;
+      color: var(--deeper); line-height: 1.72;
+    }
+
+    /* ---------- TESTIMONIAL ---------- */
+    .testimonial-section {
+      position: relative; z-index: 2;
+      padding: 100px 60px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+    }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px; font-weight: 300;
+      color: var(--floral); line-height: 0.6;
+      margin-bottom: 26px; opacity: 0.45;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 400; font-style: italic;
+      color: var(--deepest); max-width: 780px;
+      line-height: 1.52; margin-bottom: 30px;
+    }
+    .quote-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--mauve), var(--floral));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 600; color: var(--deepest);
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 14px; font-weight: 500; color: var(--deepest); }
+    .author-title { font-size: 12px; font-weight: 300; color: var(--deep); }
+
+    /* ---------- FINAL CTA ---------- */
+    .cta-section {
+      position: relative; z-index: 2;
+      padding: 100px 40px 120px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .cta-pill {
+      display: inline-block;
+      background: rgba(203,148,231,0.18);
+      border: 1px solid rgba(203,148,231,0.4);
+      color: var(--deeper); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 7px 20px; border-radius: 999px; margin-bottom: 28px;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 700; color: var(--deepest);
+      line-height: 1.1; max-width: 700px; margin-bottom: 20px;
+    }
+    .cta-title em { color: var(--floral); font-style: italic; }
+    .cta-sub {
+      font-size: 15px; font-weight: 300; color: var(--deeper);
+      max-width: 440px; line-height: 1.72; margin-bottom: 42px;
+    }
+    .email-form { display: flex; gap: 10px; width: 100%; max-width: 480px; }
+    .email-input {
+      flex: 1; min-width: 0;
+      background: rgba(255,255,255,0.7);
+      border: 1.5px solid rgba(203,148,231,0.4);
+      border-radius: 999px; padding: 14px 24px;
+      font-family: 'Jost', sans-serif; font-size: 14px;
+      color: var(--deepest); outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .email-input::placeholder { color: rgba(78,58,117,0.42); }
+    .email-input:focus {
+      border-color: var(--floral);
+      background: rgba(255,255,255,0.92);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 60px;
+      border-top: 1px solid rgba(203,148,231,0.2);
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--deeper); letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--floral); font-style: italic; }
+    .footer-copy { font-size: 12px; color: var(--deep); font-weight: 300; }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a {
+      text-decoration: none; font-size: 12px; color: var(--deep);
+      font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--floral); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================
+       RESPONSIVE — TABLET (≤ 900px)
+       ===================================================== */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+
+      .features { grid-template-columns: 1fr; }
+      .feat-item { padding: 34px 32px; }
+
+      .testimonial-section { padding: 80px 32px; }
+      .cta-section { padding: 80px 24px 100px; }
+
+      footer { padding: 22px 24px; justify-content: center; text-align: center; }
+    }
+
+    /* =====================================================
+       RESPONSIVE — MOBILE (≤ 640px)
+       ===================================================== */
+    @media (max-width: 640px) {
+      /* Nav */
+      nav {
+        padding: 14px 18px;
+      }
+      .nav-cta { padding: 10px 20px; font-size: 12px; }
+
+      /* Hero */
+      .hero { padding: 110px 20px 64px; }
+      .halo { width: 320px; height: 320px; }
+      .halo::before { inset: 18px; }
+      .halo::after { inset: 36px; }
+
+      .gold-text { font-size: 9.5px; letter-spacing: 0.16em; }
+      .gold-bar { width: 28px; }
+
+      .countdown-badge {
+        gap: 10px;
+        padding: 14px 16px;
+        border-radius: 12px;
+      }
+      .cd-num { font-size: 30px; min-width: 38px; }
+      .cd-label { font-size: 8.5px; letter-spacing: 0.12em; }
+      .cd-sep { font-size: 24px; margin-bottom: 10px; }
+
+      h1 { font-size: clamp(36px, 11vw, 52px); margin-bottom: 16px; }
+      .subheadline { font-size: clamp(17px, 5vw, 21px); padding: 0 4px; }
+      .psalm-ref { margin-bottom: 36px; font-size: 10.5px; }
+
+      .cta-group { flex-direction: column; width: 100%; gap: 12px; }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        padding: 15px 28px;
+      }
+
+      /* Features */
+      .feat-item { padding: 28px 24px; gap: 16px; }
+      .feat-icon { width: 40px; height: 40px; font-size: 17px; }
+      .feat-title { font-size: 19px; }
+      .feat-desc { font-size: 13.5px; line-height: 1.65; }
+
+      /* Testimonial */
+      .testimonial-section { padding: 64px 24px; }
+      .quote-mark { font-size: 80px; margin-bottom: 16px; }
+      .quote-text { font-size: clamp(19px, 5.5vw, 24px); margin-bottom: 24px; }
+
+      /* Final CTA */
+      .cta-section { padding: 64px 20px 80px; }
+      .cta-title { font-size: clamp(30px, 9vw, 44px); }
+      .cta-sub { font-size: 14px; margin-bottom: 32px; }
+
+      .email-form { flex-direction: column; }
+      .email-input { width: 100%; padding: 14px 20px; }
+      .email-form .btn-primary { width: 100%; padding: 15px 28px; }
+
+      /* Footer */
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 24px 20px;
+      }
+      .footer-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 380px) {
+      .countdown-badge { gap: 7px; padding: 12px 12px; }
+      .cd-num { font-size: 25px; min-width: 32px; }
+      .cd-sep { font-size: 20px; }
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">Sacred<span>Freedom</span></div>
+  <button class="nav-cta">Begin Journey</button>
+</nav>
+
+<section class="hero">
+  <div class="halo" aria-hidden="true"></div>
+
+  <div class="gold-line">
+    <div class="gold-bar"></div>
+    <span class="gold-text">Wellness Coaching · Spiritual Healing</span>
+    <div class="gold-bar r"></div>
+  </div>
+
+  <div class="countdown-wrap">
+    <div class="countdown-badge">
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-days">07</div>
+        <div class="cd-label">Days</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-hours">14</div>
+        <div class="cd-label">Hours</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-mins">32</div>
+        <div class="cd-label">Mins</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-secs">09</div>
+        <div class="cd-label">Secs</div>
+      </div>
+    </div>
+  </div>
+
+  <h1>
+    Your Countdown to<br>
+    <em>Supernatural</em><br>
+    Emotional Freedom<br>
+    Begins Here!
+  </h1>
+
+  <p class="subheadline">
+    "Now I know that the Lord gives victory to His anointed."
+  </p>
+  <span class="psalm-ref">— Psalms 20:6</span>
+
+  <div class="cta-group">
+    <button class="btn-primary">Claim Your Freedom</button>
+    <button class="btn-secondary">
+      <div class="play-dot"></div>
+      Hear My Story
+    </button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feat-item">
+    <div class="feat-icon" aria-hidden="true">✦</div>
+    <div>
+      <div class="feat-title">Spirit-Led Healing</div>
+      <div class="feat-desc">Rooted in faith and guided by scripture, every session unlocks layers of emotional strongholds held for years.</div>
+    </div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon" aria-hidden="true">◈</div>
+    <div>
+      <div class="feat-title">Personalized Pathway</div>
+      <div class="feat-desc">Your journey is unique. We design a breakthrough plan tailored to your season, your story, and your calling.</div>
+    </div>
+  </div>
+  <div class="feat-item">
+    <div class="feat-icon" aria-hidden="true">❋</div>
+    <div>
+      <div class="feat-title">Lasting Transformation</div>
+      <div class="feat-desc">Move beyond coping into complete restoration — mentally, emotionally, and spiritually free at last.</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <div class="quote-mark" aria-hidden="true">"</div>
+  <p class="quote-text">
+    I walked in broken, carrying decades of pain. In twelve weeks I experienced a freedom I didn't believe was possible. This is not coaching — it is a miracle.
+  </p>
+  <div class="quote-author">
+    <div class="author-avatar" aria-hidden="true">MJ</div>
+    <div>
+      <div class="author-name">Mary-Jane Okonkwo</div>
+      <div class="author-title">Program Graduate · Lagos, Nigeria</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <span class="cta-pill">Limited Spots Available</span>
+  <h2 class="cta-title">
+    Ready for Your<br><em>Supernatural</em> Shift?
+  </h2>
+  <p class="cta-sub">
+    Join hundreds of souls who have stepped into their anointed identity. Your breakthrough begins with one step.
+  </p>
+  <div class="email-form">
+    <input class="email-input" type="email" placeholder="Enter your email address" />
+    <button class="btn-primary" style="white-space:nowrap; padding:14px 28px;">Reserve My Spot</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Sacred<span>Freedom</span></div>
+  <p class="footer-copy">© 2026 SacredFreedom Wellness. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  (function() {
+    var target = new Date();
+    target.setDate(target.getDate() + 7);
+    target.setHours(target.getHours() + 14);
+    target.setMinutes(target.getMinutes() + 32);
+    target.setSeconds(target.getSeconds() + 9);
+
+    function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent  = pad(diff / 86400000);
+      document.getElementById('cd-hours').textContent = pad((diff % 86400000) / 3600000);
+      document.getElementById('cd-mins').textContent  = pad((diff % 3600000)  / 60000);
+      document.getElementById('cd-secs').textContent  = pad((diff % 60000)    / 1000);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+
+</body>
+</html>
